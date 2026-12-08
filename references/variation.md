@@ -160,13 +160,15 @@ These identify the series and are not variation axes:
 
 ## Pixel-gate calibration (2026-12-08)
 
-`visual_similarity.py` samples 24 frames per film, leaving out the shared end card.
+`visual_similarity.py` samples 24 frames per film, leaving out the shared end card. Two measures:
+- **Palette**: HSV histogram distance.
+- **Layout**: the share of frames whose *structure* matches an earlier film. Structure means the edge map of blurred luminance in the 3D-stage band only, so the shared HUD and caption bands never count. It is z-normalised, so a new colour or wall texture doesn't hide a copied scene.
 
-| Pair | Palette | Layout | Verdict |
+| Pair | Palette | Layout (best-match median) | Verdict |
 |---|---|---|---|
 | The Fake Sphere v4 vs itself | 0.00 | 100% | too similar (sanity) |
-| The Fake Sphere v4 vs The Crack v3 (another format) | 0.72 | 0% | distinct |
-| The Fake Sphere v4 vs Nvidia Secret Clause v7 | 0.68 | 0% | distinct |
-| The Fake Sphere v4 vs the same film with `archive-crimson` (a pure reskin) | 0.79 | 0% | **distinct: a false pass** |
+| The Fake Sphere v4 re-coloured to `archive-crimson` (a pure reskin) | 0.79 | **100% (0.97)** | **too similar**, correctly caught |
+| The Fake Sphere v4 vs The Crack v3 (another format) | 0.92 | 0% (0.20) | distinct |
+| The Fake Sphere v4 vs Nvidia Secret Clause v7 | 0.85 | 0% (0.30) | distinct |
 
-**Known gap (2026-12-08): gate 3 does not yet catch a pure reskin.** The dHash layout test reacts to wall texture and colour, not to the scene's structure, so a re-coloured copy of the same rooms and camera passed. Until the structure-based metric replaces it, treat a gate-3 pass as necessary but not sufficient. Gates 1–2 (same route/camera/hook/hero, leftover strings) do catch this case, and the fresh-eyes judge must also compare the new contact sheet with every registered film's sheet.
+The reskin row is why the theme alone never makes a film "new": the palette changed completely, but the rooms and camera did not, and the layout measure catches that. The first version of this gate (dHash) let the same reskin through with layout 0%. It was replaced the same day.
