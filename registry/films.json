@@ -1,0 +1,52 @@
+[
+  {
+    "title": "The Fake Sphere",
+    "date": "2026-12-08",
+    "theme": "museum-night",
+    "route": "corridor-sidegallery",
+    "camera": "dolly-cuts",
+    "hook": "twin-objects",
+    "hud": "year-ruler",
+    "closer": "magnifier-on-hero",
+    "hero": "creased clay ball",
+    "doc_staging": "wall-flat-on",
+    "props": [
+      "clay ball",
+      "framed portrait",
+      "easel stand",
+      "prize lectern",
+      "split-flap digits",
+      "rubber stamp",
+      "glass case",
+      "polishing ring",
+      "music stand",
+      "paper stack",
+      "architect lamp",
+      "desk",
+      "instanced shelf of balls",
+      "rope knot",
+      "horseshoe magnet",
+      "laptop",
+      "cloth cover",
+      "magnifying glass",
+      "clay blob"
+    ],
+    "strings": [
+      "FAKE SPHERE",
+      "MILLENNIUM PRIZE",
+      "DECLINED",
+      "NOT POSTED",
+      "KNOT MATHS",
+      "5+ DIMENSIONS",
+      "STRETCH IT"
+    ],
+    "recap": [
+      "6 papers by OpenAI",
+      "177 pages under review",
+      "infinite fake spheres claimed"
+    ],
+    "hook_props": [
+      "clay ball"
+    ]
+  }
+]

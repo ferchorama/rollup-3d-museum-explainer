@@ -1,0 +1,116 @@
+# ============================================================
+#  rollup-3d-museum-explainer skill (ferchorama/rollup-3d-museum-explainer)
+#  Tracked on purpose: SKILL.md, NOTICE.md, references/, registry/films.json (the anti-repetition memory,
+#  so it MUST be committed after every delivered film), scripts/, template/ (the HyperFrames project:
+#  index.html, js, vendored three.js + GSAP in assets/lib, fonts), template/example-*,
+#  and assets/sfx-library/*.wav (the Earshot-generated sound library).
+#  Everything below is private, third-party, machine-local, generated, or a backup.
+# ============================================================
+
+# ---- private / third-party film material -------------------
+# The voice take is the user's own recording; film photos (Wikimedia portraits)
+# and source-page rasters (papers) carry their own rights. The template builds
+# without them (index.html draws labelled placeholders); new_project.py and
+# doc_texture.py put each film's own copies in place.
+template/hyperframes/assets/audio/*
+!template/hyperframes/assets/audio/.gitkeep
+template/hyperframes/assets/img/*
+!template/hyperframes/assets/img/.gitkeep
+
+# ---- HyperFrames local state, previews and renders ---------
+# .hyperframes/ holds check caches, Studio state and history with absolute
+# machine paths; renders/ and snapshots are per-film outputs.
+.hyperframes/
+renders/
+snapshots/
+snap-*/
+contact-sheet*.jpg
+contact_sheet*.png
+.thumbnails/
+transcript.json
+template/hyperframes/CLAUDE.md
+template/hyperframes/AGENTS.md
+
+# ---- node / python toolchain -------------------------------
+node_modules/
+.npm/
+package-lock.json
+.venv/
+venv/
+.rollup-env/
+.tools/
+.uv-cache/
+.python-version
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- generated sound / QC scratch --------------------------
+# finish.sh writes these under the film's "5 build/", but they are
+# caught here too in case a skill-local test run drops them.
+sfx-work/
+events.json
+cues.json
+*_resolved_cues.json
+*_sfx_track.wav
+words.json
+qc_*.json
+*.framed.json
+
+# ---- media (everywhere except the bundled sfx library) ------
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4v
+*.avi
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.wav
+!assets/sfx-library/*.wav
+*.srt
+*.vtt
+*.ass
+*.pdf
+
+# ---- secrets / local config --------------------------------
+.env
+.env.*
+!.env.example
+*.local.json
+.claude/settings.local.json
+
+# ---- backups, temp, logs -----------------------------------
+*.bak
+*.bak_*
+*.bak.*
+*.orig
+*.rej
+*.patch
+*.diff
+*.tmp
+*.temp
+*.log
+logs/
+*.swp
+*.swo
+*~
+*.pid
+
+# ---- editors & OS junk -------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini

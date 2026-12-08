@@ -1,0 +1,17 @@
+OpenAI says its AI just found a shape that shouldn't exist. <break time="0.6s" />
+
+In 1904, Henri Poincaré asked a simple question. <break time="0.4s" /> If something can be stretched into a perfect sphere, <break time="0.2s" /> is it really a sphere? <break time="0.7s" />
+
+It got solved, dimension by dimension. <break time="0.3s" /> Smale in 1961. <break time="0.3s" /> Freedman in 1982. <break time="0.3s" /> Perelman in 2003, <break time="0.2s" /> who turned down a million dollars. <break time="0.7s" />
+
+But one case was left. <break time="0.3s" /> Four dimensions, <break time="0.2s" /> where the question gets stricter. <break time="0.3s" /> Not just stretched, <break time="0.2s" /> but smoothed, <break time="0.2s" /> with no creases. <break time="0.7s" />
+
+On December 4th, OpenAI posted six papers from an unnamed model. <break time="0.4s" /> The claim? <break time="0.3s" /> Infinitely many fake spheres. <break time="0.3s" /> Shapes you can stretch into a sphere, <break time="0.2s" /> but never smooth into one. <break time="0.7s" />
+
+It found them two ways. <break time="0.3s" /> One with a knot calculation from the 1990s, <break time="0.2s" /> one with equations from physics. <break time="0.4s" /> Then it proved the core claim again in Lean, <break time="0.2s" /> where a computer checks every step. <break time="0.7s" />
+
+But experts have just started reading the 177-page paper. <break time="0.4s" /> And in October, OpenAI pulled three other papers over a sign error. <break time="0.7s" />
+
+The twist? <break time="0.3s" /> Anthropic's Levent Alpöge reportedly got similar results, <break time="0.2s" /> and didn't post them. <break time="0.7s" />
+
+So two AI labs may have closed Poincaré's last open case. <break time="0.4s" /> Now humans have to check if the sphere is real.

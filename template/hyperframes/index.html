@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>The Fake Sphere</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/lib/three/three.module.js", "three/addons/": "./assets/lib/three/addons/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700 900; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat-Black.ttf"); font-weight: 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #060708; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #060708; font-family: "Inter", sans-serif; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="81.85" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="gl" class="clip" data-start="0" data-duration="81.85" data-track-index="0" width="1080" height="1920"></canvas>
+      <audio id="vo" class="clip" data-start="0" data-duration="81.85" data-track-index="1" data-volume="1" src="assets/audio/vo.mp3"></audio>
+    </div>
+    <script type="module">
+      import * as THREE from "three";
+      import { TOTAL } from "./assets/js/plan.js";
+      import { buildWorld } from "./assets/js/world.js";
+      import { buildOverlay } from "./assets/js/overlay.js";
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__timelines = window.__timelines || {};
+
+      const IMGS = ["v_poincare", "v_lead", "v_history", "lean", "smale", "freedman", "perelman", "paper1", "paper2", "paper3", "paper4", "paper5", "paper6"];
+
+      async function build() {
+        await Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(`${w} 40px Inter`)));
+        await document.fonts.load("900 60px Montserrat");
+        await document.fonts.ready;
+        const loader = new THREE.TextureLoader();
+        const tex = {};
+        // A missing image (e.g. a fresh clone: film photos and source pages are not in git) becomes a labelled
+        // placeholder card, so the template still builds; every real film supplies its own assets/img/*.jpg.
+        const placeholder = (k) => {
+          const c = document.createElement("canvas"); c.width = 800; c.height = 1000; const g = c.getContext("2d");
+          g.fillStyle = "#d9d5cc"; g.fillRect(0, 0, 800, 1000); g.strokeStyle = "#9a958c"; g.lineWidth = 12; g.strokeRect(6, 6, 788, 988);
+          g.fillStyle = "#3b3d42"; g.font = "700 64px Inter"; g.textAlign = "center"; g.fillText(k, 400, 520);
+          return new THREE.CanvasTexture(c);
+        };
+        await Promise.all(IMGS.map(async (k) => {
+          let t; try { t = await loader.loadAsync(`assets/img/${k}.jpg`); } catch { t = placeholder(k); }
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; tex[k] = t;
+        }));
+        const world = await buildWorld(document.getElementById("gl"), tex);
+        const overlay = buildOverlay(document.getElementById("root"));
+        const S = { t: 0 };
+        const renderAt = (t) => { world.renderAt(t); overlay(t); };
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(S, { t: 0 }, { t: TOTAL, duration: TOTAL, ease: "none" }, 0);
+        tl.eventCallback("onUpdate", () => renderAt(S.t));
+        window.addEventListener("hf-seek", (e) => {
+          const d = e && e.detail;
+          if (d && typeof d.time === "number") tl.totalTime(Math.min(d.time, tl.totalDuration()), true);
+          renderAt(S.t);
+        });
+        window.__timelines["main"] = tl;
+
+        // warm every shader and texture upload inside the readiness gate
+        for (const f of [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 0.97]) renderAt(TOTAL * f);
+        renderAt(0);
+        world.renderer.getContext().finish();
+        const px = new Uint8Array(4); const gl = world.renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      }
+      window.__hf.buildReady["fake-sphere"] = build().catch((err) => { console.error(err); throw err; });
+    </script>
+  </body>
+</html>
