@@ -1,0 +1,5 @@
+# rollup-3d-museum-explainer: Python dependencies (setup.ps1 / setup.sh install these into <work>/.venv)
+numpy>=1.24          # also all real-sfx needs
+pillow>=10
+faster-whisper>=1.0
+pymupdf>=1.23        # doc_texture.py (fitz)

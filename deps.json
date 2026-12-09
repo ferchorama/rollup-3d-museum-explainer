@@ -1,0 +1,15 @@
+{
+  "tools": {"ffmpeg": "ffmpeg", "ffprobe": "ffmpeg", "node": "Node >= 20 (nodejs.org)", "npm": "Node >= 20 (nodejs.org)", "git": "git"},
+  "modules": [
+    ["numpy", "numpy", true, ""],
+    ["PIL", "pillow", true, ""],
+    ["faster_whisper", "faster-whisper", true, ""],
+    ["fitz", "pymupdf", true, "doc_texture.py"],
+    ["torch", "-r requirements-gpu.txt", false, "words.py forced alignment"],
+    ["torchaudio", "-r requirements-gpu.txt", false, "words.py forced alignment"]
+  ],
+  "git_tools": [
+    {"key": "realsfx", "url": "https://github.com/Clipwing/skills", "commit": "edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e",
+     "subdir": "skills/real-sfx", "marker": "scripts/mix.py"}
+  ]
+}

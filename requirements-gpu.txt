@@ -1,0 +1,3 @@
+# optional, setup --gpu: words.py forced alignment (torchaudio MMS_FA). CUDA wheels when nvidia-smi works.
+torch>=2.1
+torchaudio>=2.1

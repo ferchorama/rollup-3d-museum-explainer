@@ -8,7 +8,7 @@ set -euo pipefail
 BUILD="$1"; RENDER="$2"; OUT="$3"
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"
 REALSFX="${REALSFX:-$(python -c 'import sys; sys.path.insert(0, sys.argv[1]); import localcfg; print(localcfg.get("realsfx") or "")' "$SKILL/scripts")}"
-[ -n "$REALSFX" ] || { echo "finish.sh: set REALSFX or \"realsfx\" in $SKILL/.rollup-local.json (the real-sfx skill folder)" >&2; exit 2; }
+[ -n "$REALSFX" ] || { echo "finish.sh: real-sfx not found - run the skill's setup (installs it), or set REALSFX" >&2; exit 2; }
 export PYTHONUTF8=1
 W="$BUILD/sfx-work"; R="$W/result-$(basename "$OUT" .mp4 | tr ' ' '_')"; mkdir -p "$R"
 

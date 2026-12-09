@@ -71,8 +71,14 @@ Read `references/toolchain.md` before the first build of a session.
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_NO_UPDATE_CHECK=1 HYPERFRAMES_NO_AUTO_INSTALL=1 HYPERFRAMES_SKIP_SKILLS=1 PYTHONUTF8=1
 SK="path/to/rollup-3d-museum-explainer"
 ```
-Machine-local paths never go into git. Put them in `$SK/.rollup-local.json` (ignored), or set
-the environment variable:
+**Setup on any computer.** From the folder you work in, run `setup.ps1` (Windows) or `bash setup.sh`
+(macOS, Linux, Git Bash); add `-Gpu` / `--gpu` for torch (`words.py`). It builds `.venv` there from
+`requirements.txt`, clones real-sfx (github.com/Clipwing/skills, pinned) into `~/.rollup/tools`, records
+it in `~/.rollup-local.json`, and runs `scripts/doctor.py`. HyperFrames runs through `npx` at the version
+pinned in `template/hyperframes/package.json`.
+
+Machine-local paths never go into git. Put them in `~/.rollup-local.json` (one file for every rollup
+skill) or `$SK/.rollup-local.json` (ignored), or set the environment variable:
 ```json
 { "vertical_root": "path/to/vertical",   // or ROLLUP_VERTICAL_ROOT; new_project.py --root overrides
   "realsfx": "path/to/real-sfx" }         // or REALSFX; the real-sfx skill folder finish.sh drives
