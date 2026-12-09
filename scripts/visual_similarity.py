@@ -1,7 +1,7 @@
 """Pixel-level proof that a new film does not look like any registered film.
 
 usage: python -I visual_similarity.py "<new final.mp4>" [--against a.mp4 b.mp4 ...]
-       (default: every "final" path in registry/films.json that exists, excluding the new file itself)
+       (default: every final in registry/finals.local.json that exists, excluding the new file itself)
 
 For each pair it samples 24 frames (skipping the shared end card: last 3.5 s), and measures
   palette  - distance between the films' overall hue/saturation/value histograms (0 = same palette, 1 = disjoint)
@@ -61,7 +61,9 @@ if __name__ == "__main__":
     if "--against" in sys.argv: others = sys.argv[sys.argv.index("--against") + 1:]
     else:
         reg = json.load(open(os.path.join(SKILL, "registry", "films.json"), encoding="utf-8"))
-        others = [f["final"] for f in reg if f.get("final") and os.path.exists(f["final"]) and os.path.abspath(f["final"]) != os.path.abspath(new)]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import localcfg
+        cands = list(localcfg.finals().values()) + [f["final"] for f in reg if f.get("final")]
+        others = [p for p in dict.fromkeys(cands) if os.path.exists(p) and os.path.abspath(p) != os.path.abspath(new)]
     bad = False
     for o in others:
         pal, lay = compare(new, o)

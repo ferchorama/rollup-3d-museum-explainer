@@ -20,7 +20,7 @@ Three gates enforce it. The film may not move on until each one passes:
 | 2. Build | before rendering | same command (it also reads the build) | `theme.js` ≠ declared theme; strings of earlier films' exhibits are still in `world.js`/`overlay.js` |
 | 3. Pixels | after the final | `scripts/visual_similarity.py "<final>"` | palette distance < 0.25, or > 20% of frames match an earlier film's layout (dHash) |
 
-After delivery, run `variation_check.py "<film>" --register`, then add `"final": "<path>"` and `"strings"` (its plaque headlines) to the new entry in `registry/films.json`. `variation_check.py --list` shows what has been used.
+After delivery, run `variation_check.py "<film>" --register`, then add `"strings"` (its plaque headlines) to the new entry in `registry/films.json`, and the final's path to `registry/finals.local.json` as `"<title>": "<final.mp4>"` (machine-local, never committed; `visual_similarity.py` compares against these). `variation_check.py --list` shows what has been used.
 
 ## The fingerprint: `1 script and facts/variation.json`
 

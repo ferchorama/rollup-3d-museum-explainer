@@ -84,6 +84,7 @@ qc_*.json
 .env.*
 !.env.example
 *.local.json
+.rollup-local.json
 .claude/settings.local.json
 
 # ---- backups, temp, logs -----------------------------------

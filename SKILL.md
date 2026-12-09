@@ -71,6 +71,13 @@ Read `references/toolchain.md` before the first build of a session.
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_NO_UPDATE_CHECK=1 HYPERFRAMES_NO_AUTO_INSTALL=1 HYPERFRAMES_SKIP_SKILLS=1 PYTHONUTF8=1
 SK="path/to/rollup-3d-museum-explainer"
 ```
+Machine-local paths never go into git. Put them in `$SK/.rollup-local.json` (ignored), or set
+the environment variable:
+```json
+{ "vertical_root": "path/to/vertical",   // or ROLLUP_VERTICAL_ROOT; new_project.py --root overrides
+  "realsfx": "path/to/real-sfx" }         // or REALSFX; the real-sfx skill folder finish.sh drives
+```
+Delivered finals are listed in `registry/finals.local.json` (`{"<title>": "<final.mp4>"}`), also ignored.
 
 ### 1. Topic, research, script (no voice yet)
 

@@ -7,9 +7,13 @@ The voice is copied to 2 voice/vo.<ext> and to the template as assets/audio/vo.m
 """
 import json, argparse, datetime, os, shutil, subprocess
 ap = argparse.ArgumentParser(); ap.add_argument("title"); ap.add_argument("voice")
-ap.add_argument("--root", default="<vertical root>"); ap.add_argument("--date", default=datetime.date.today().isoformat())
+ap.add_argument("--root", default=None)  # else $ROLLUP_VERTICAL_ROOT, else .rollup-local.json "vertical_root"
+ap.add_argument("--date", default=datetime.date.today().isoformat())
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
+import sys; sys.path.insert(0, here); import localcfg
+a.root = a.root or localcfg.get("vertical_root", "ROLLUP_VERTICAL_ROOT")
+if not a.root: raise SystemExit("no vertical root: pass --root, set ROLLUP_VERTICAL_ROOT, or put \"vertical_root\" in .rollup-local.json")
 film = os.path.join(a.root, a.date, a.title)
 for d in ["1 script and facts", "2 voice", "3 style research", "4 assets/docs", "4 assets/img", "5 build", "6 checks"]:
     os.makedirs(os.path.join(film, d), exist_ok=True)
