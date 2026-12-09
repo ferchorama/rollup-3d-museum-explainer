@@ -64,7 +64,8 @@ def main() -> None:
         if not shutil.which("git"):
             print("    git is missing: install git, then re-run setup")
             continue
-        repo = Path(a.tools_dir) / t["url"].rstrip("/").split("/")[-2] + "_" + t["url"].rstrip("/").split("/")[-1]
+        owner, name = t["url"].rstrip("/").split("/")[-2:]
+        repo = Path(a.tools_dir) / f"{owner}_{name}"
         if not (repo / ".git").exists():
             run(["git", "clone", "--filter=blob:none", t["url"], str(repo)])
         run(["git", "-C", str(repo), "checkout", "-q", t["commit"]])
